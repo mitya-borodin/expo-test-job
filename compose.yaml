@@ -1,0 +1,59 @@
+services:
+  db:
+    image: postgres:17-alpine
+    network_mode: none
+    command: ["postgres", "-c", "listen_addresses="]
+    environment:
+      POSTGRES_USER: expim
+      POSTGRES_DB: expim
+      # Only the local socket is used. Generate an unused password at initdb.
+      POSTGRES_PASSWORD_FILE: /proc/sys/kernel/random/uuid
+    volumes:
+      - data:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "test \"$$(cat /proc/1/comm)\" = postgres && pg_isready -U expim"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+
+  backend:
+    build:
+      context: .
+      target: backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://expim@localhost/expim?host=/var/run/postgresql
+      EXPIM_API_HOST: 0.0.0.0
+    volumes:
+      - socket:/var/run/postgresql:ro
+    ports:
+      - "127.0.0.1:4001:3001"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3001/products').then(r => process.exit(r.ok ? 0 : 1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+  frontend:
+    build:
+      context: .
+      target: frontend
+      args:
+        EXPIM_API_URL: http://backend:3001
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4281:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "Promise.all(['/', '/api/products'].map(p => fetch('http://127.0.0.1:3000' + p))).then(rs => process.exit(rs.every(r => r.ok) ? 0 : 1))"]
+      interval: 3s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  data:
+  socket:

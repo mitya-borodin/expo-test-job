@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="498" viewBox="0 0 1120 498" role="img" aria-labelledby="name description">
+<title id="name">Полный возврат товара А с продажи Ozon от 5 декабря</title>
+<desc id="description">Возврат денег уменьшает выручку на 3000 рублей. Только после приёмки обеих единиц склад пополняется на 1800 рублей. Удержания уточняются отдельно.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#172e50;font-size:19px}.cap{font-weight:bold;font-size:16px;letter-spacing:1px;fill:#2462a7}.h{font-weight:bold;font-size:26px}.n{font-weight:bold;font-size:30px}.muted{fill:#4d6380}.green{fill:#087666}</style>
+<rect width="1120" height="498" rx="18" fill="#f3f6fb"/>
+<text x="34" y="40" class="cap">EXPIM   /   ПРИМЕР РАСШИРЕНИЯ</text>
+<text x="34" y="82" class="h">Полный возврат двух единиц товара А</text>
+<text x="34" y="115" class="muted">Продажа 05.12 на Ozon  ·  2 × 1 500 ₽  ·  Списание из партий 01.12 и 03.12</text>
+<path d="M560 131v14H288v22m272-22h272v22" stroke="#7186a4" stroke-width="2" fill="none"/>
+<path d="M281 161h14l-7 9zM825 161h14l-7 9z" fill="#7186a4"/>
+<rect x="30" y="173" width="513" height="217" rx="12" fill="white" stroke="#d3dfed"/>
+<rect x="577" y="173" width="513" height="217" rx="12" fill="white" stroke="#d3dfed"/>
+<text x="54" y="207" class="cap">ФИНАНСЫ</text>
+<text x="54" y="244" class="h">Деньги возвращены</text>
+<text x="54" y="288" class="n">−3 000 ₽ выручки</text>
+<text x="54" y="331">Количество на складе пока без изменений.</text>
+<text x="54" y="362" class="muted">Комиссии сверяем с отчётом площадки.</text>
+<text x="601" y="207" class="cap green">СКЛАД</text>
+<text x="601" y="244" class="h">Обе единицы приняты</text>
+<text x="601" y="288" class="n green">+2 шт. на 1 800 ₽</text>
+<text x="601" y="331">Восстанавливаем стоимость 800 + 1 000 ₽.</text>
+<text x="601" y="362" class="muted">Доступность зависит от состояния товара.</text>
+<text x="34" y="433" font-weight="bold">Защита от двойного учёта</text>
+<text x="34" y="466">Каждое событие связано с исходной продажей. Повтор выгрузки не меняет ни деньги, ни запас.</text>
+</svg>

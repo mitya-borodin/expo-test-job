@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru"><meta charset="utf-8"><title>EXPIM · Макеты Full HD</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151921;color:white;font:14px system-ui}
+nav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px;padding:8px}
+nav a{padding:7px 10px;color:#cad2df;border-radius:6px;text-decoration:none}
+nav a:hover,body:not(:has(:target)) nav a:first-child,body:has(#m01:target) nav a[href="#m01"],body:has(#m02:target) nav a[href="#m02"],body:has(#m03:target) nav a[href="#m03"],body:has(#m04:target) nav a[href="#m04"],body:has(#m05:target) nav a[href="#m05"],body:has(#m06:target) nav a[href="#m06"],body:has(#m07:target) nav a[href="#m07"],body:has(#m08:target) nav a[href="#m08"]{background:#1668dc;color:white}
+main a{display:none}main a:target,main:not(:has(:target)) a:first-child{display:block}
+img{display:block;margin:auto;max-width:100%;max-height:calc(100vh - 60px);object-fit:contain}
+</style>
+<nav><a href="#m01">01 · Обзор</a>
+<a href="#m02">02 · Прибыль товара А</a>
+<a href="#m03">03 · Продажи</a>
+<a href="#m04">04 · Поступления</a>
+<a href="#m05">05 · Остатки</a>
+<a href="#m06">06 · Дефицит товара</a>
+<a href="#m07">07 · Новое поступление</a>
+<a href="#m08">08 · Ожидание расходов</a></nav>
+<main><a href="01.png" id="m01"><img alt="Обзор" src="01.png"></a>
+<a href="02.png" id="m02"><img alt="Прибыль товара А" src="02.png"></a>
+<a href="03.png" id="m03"><img alt="Продажи" src="03.png"></a>
+<a href="04.png" id="m04"><img alt="Поступления" src="04.png"></a>
+<a href="05.png" id="m05"><img alt="Остатки" src="05.png"></a>
+<a href="06.png" id="m06"><img alt="Дефицит товара" src="06.png"></a>
+<a href="07.png" id="m07"><img alt="Новое поступление" src="07.png"></a>
+<a href="08.png" id="m08"><img alt="Ожидание расходов" src="08.png"></a></main></html>

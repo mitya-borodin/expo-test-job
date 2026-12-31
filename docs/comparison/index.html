@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EXPIM · Сравнение интерфейсов</title>
+  <style>
+    * { box-sizing: border-box }
+    :root {
+      color-scheme: dark;
+      --edge: clamp(16px, 2.2vw, 48px);
+      --line: #2b3648;
+      --secondary: #a7b5ca;
+      --blue: #70adff;
+    }
+    body {
+      margin: 0;
+      color: #f3f6fd;
+      font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #101621;
+      font-variant-numeric: tabular-nums;
+    }
+    a { color: inherit; text-decoration: none }
+    a:focus-visible, label:has(:focus-visible) { outline: 3px solid #9accff; outline-offset: 3px }
+    header, main, nav { width: min(100%, 2560px); margin-inline: auto; padding-inline: var(--edge) }
+    header, .bar, .caption, .group, .logo, .panel, .mode { display: flex; align-items: center }
+    header, .caption, .bar { justify-content: space-between }
+    header { min-height: 76px; gap: 16px; border-bottom: 1px solid var(--line) }
+    .logo { gap: 10px; font-size: 23px; font-weight: 800; letter-spacing: -.7px }
+    .logo svg { color: #4697ff }
+    .group { gap: 20px }
+    .subtitle { border-left: 1px solid #405068; padding-left: 20px; color: var(--secondary) }
+    .mode { background: #0a101a; border: 1px solid var(--line); padding: 4px; border-radius: 10px }
+    label { position: relative; padding: 8px 18px; border-radius: 6px; cursor: pointer; color: #c1ccdc; font-weight: 550; font-size: 14px }
+    label:hover { background: #1c2637 }
+    label:has(:checked) { background: #1966db; color: white }
+    input { position: absolute; width: 1px; height: 1px; opacity: 0; margin: 0 }
+    section { display: none; scroll-margin-top: 200vh }
+    section:target, main:not(:has(:target)) section:first-child { display: block }
+    .bar { padding-block: clamp(16px, 3vh, 36px); gap: 12px }
+    h1 { margin: 0; font-size: clamp(22px, 1.65vw, 38px); line-height: 1.2; letter-spacing: -.03em }
+    h1 span { color: var(--blue); margin-right: 14px; font-weight: 500 }
+    .meta { font-size: 13px; letter-spacing: .04em; color: var(--secondary) }
+    .panel { gap: clamp(12px, 1.5vw, 36px); justify-content: center }
+    .shot { display: block; flex: 1; min-width: 0; max-width: 1920px }
+    .caption { font-size: 15px; font-weight: 600; margin-bottom: 12px }
+    .caption span { display: inline-flex; gap: 10px; align-items: center }
+    .caption span::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: #b69cff }
+    .browser .caption span::before { background: #52d1af }
+    small { color: var(--secondary); font-size: 13px; font-weight: 450 }
+    img { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 7px; background: #222f44 }
+    .shot img { outline: 1px solid #ffffff1a; box-shadow: 0 7px 22px #0002 }
+    .shot:hover img { outline: 2px solid var(--blue) }
+    .shot:hover small { color: var(--blue) }
+    body:has(#design:checked) .browser, body:has(#browser:checked) .design { display: none }
+    body:has(.solo:checked) .shot { max-width: min(1920px, max(760px, calc((100vh - 296px) * 16 / 9))) }
+    nav {
+      display: grid;
+      grid-template-columns: repeat(8, minmax(0, 1fr));
+      gap: clamp(8px, .95vw, 24px);
+      margin-top: clamp(24px, 5vh, 64px);
+      padding-block: 24px;
+      border-top: 1px solid var(--line);
+    }
+    nav a { min-width: 0; color: #bac6d8; font-size: clamp(12px, .84vw, 17px); border-radius: 6px }
+    nav span { display: flex; gap: .55em; align-items: baseline }
+    nav b { font-size: .9em; font-weight: 500; color: #91a1bb }
+    nav img { opacity: .63; margin-bottom: 12px; border-radius: 5px }
+    nav a:hover img { opacity: .92 }
+    body:has(.solo:checked) nav img { display: none }
+    body:has(.solo:checked) nav { margin-top: 24px }
+    main:not(:has(:target)) ~ nav a:first-child,
+    main:has(#m01:target) ~ nav a[href="#m01"],
+    main:has(#m02:target) ~ nav a[href="#m02"],
+    main:has(#m03:target) ~ nav a[href="#m03"],
+    main:has(#m04:target) ~ nav a[href="#m04"],
+    main:has(#m05:target) ~ nav a[href="#m05"],
+    main:has(#m06:target) ~ nav a[href="#m06"],
+    main:has(#m07:target) ~ nav a[href="#m07"],
+    main:has(#m08:target) ~ nav a[href="#m08"] {
+      color: #fff;
+      font-weight: 600;
+      & b { color: var(--blue) }
+      & img { opacity: 1; outline: 2px solid #4697ff; outline-offset: 3px }
+      body:has(.solo:checked) & { color: var(--blue) }
+    }
+    @media (max-width: 1180px) {
+      nav { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px }
+      nav img { display: none }
+    }
+    @media (max-width: 780px) {
+      .subtitle, .meta { display: none }
+      .panel { flex-direction: column; gap: 24px }
+      .shot { width: 100% }
+      header { flex-wrap: wrap; padding-block: 12px }
+      label { padding: 7px 10px }
+      nav { grid-template-columns: 1fr 1fr }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="group">
+      <div class="logo">
+        <svg width="30" height="23" viewBox="0 0 30 23" aria-hidden="true" fill="currentColor">
+          <path d="M0 22 3 12H9L6 22ZM9 22 14 6H20L15 22ZM18 22 24 0H30L24 22Z"/>
+        </svg>
+        EXPIM
+      </div>
+      <span class="subtitle">Сравнение интерфейсов</span>
+    </div>
+    <div class="mode" role="radiogroup" aria-label="Режим просмотра">
+      <label><input id="pair" type="radio" name="mode" checked>Рядом</label>
+      <label><input id="design" class="solo" type="radio" name="mode">ImageGen</label>
+      <label><input id="browser" class="solo" type="radio" name="mode">Chromium</label>
+    </div>
+  </header>
+  <main>
+    <section id="m01" aria-labelledby="title-01">
+      <div class="bar">
+        <h1 id="title-01"><span>01</span>Обзор</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/01.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Обзор — принятый макет" src="../mockups/01.png">
+        </a>
+        <a class="shot browser" href="01.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Обзор — снимок React-компонентов" src="01.png">
+        </a>
+      </div>
+    </section>
+    <section id="m02" aria-labelledby="title-02">
+      <div class="bar">
+        <h1 id="title-02"><span>02</span>Прибыль товара А</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/02.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Прибыль товара А — принятый макет" src="../mockups/02.png">
+        </a>
+        <a class="shot browser" href="02.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Прибыль товара А — снимок React-компонентов" src="02.png">
+        </a>
+      </div>
+    </section>
+    <section id="m03" aria-labelledby="title-03">
+      <div class="bar">
+        <h1 id="title-03"><span>03</span>Продажи</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/03.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Продажи — принятый макет" src="../mockups/03.png">
+        </a>
+        <a class="shot browser" href="03.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Продажи — снимок React-компонентов" src="03.png">
+        </a>
+      </div>
+    </section>
+    <section id="m04" aria-labelledby="title-04">
+      <div class="bar">
+        <h1 id="title-04"><span>04</span>Поступления</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/04.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Поступления — принятый макет" src="../mockups/04.png">
+        </a>
+        <a class="shot browser" href="04.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Поступления — снимок React-компонентов" src="04.png">
+        </a>
+      </div>
+    </section>
+    <section id="m05" aria-labelledby="title-05">
+      <div class="bar">
+        <h1 id="title-05"><span>05</span>Остатки</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/05.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Остатки — принятый макет" src="../mockups/05.png">
+        </a>
+        <a class="shot browser" href="05.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Остатки — снимок React-компонентов" src="05.png">
+        </a>
+      </div>
+    </section>
+    <section id="m06" aria-labelledby="title-06">
+      <div class="bar">
+        <h1 id="title-06"><span>06</span>Дефицит товара</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/06.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Дефицит товара — принятый макет" src="../mockups/06.png">
+        </a>
+        <a class="shot browser" href="06.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Дефицит товара — снимок React-компонентов" src="06.png">
+        </a>
+      </div>
+    </section>
+    <section id="m07" aria-labelledby="title-07">
+      <div class="bar">
+        <h1 id="title-07"><span>07</span>Новое поступление</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/07.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Новое поступление — принятый макет" src="../mockups/07.png">
+        </a>
+        <a class="shot browser" href="07.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Новое поступление — снимок React-компонентов" src="07.png">
+        </a>
+      </div>
+    </section>
+    <section id="m08" aria-labelledby="title-08">
+      <div class="bar">
+        <h1 id="title-08"><span>08</span>Ожидание расходов</h1>
+        <span class="meta">Full HD · 1920 × 1080</span>
+      </div>
+      <div class="panel">
+        <a class="shot design" href="../mockups/08.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Макет · ImageGen</span><small>Открыть PNG ↗</small></div>
+          <img alt="Ожидание расходов — принятый макет" src="../mockups/08.png">
+        </a>
+        <a class="shot browser" href="08.png" target="_blank" rel="noopener">
+          <div class="caption"><span>Реализация · Chromium</span><small>Открыть PNG ↗</small></div>
+          <img alt="Ожидание расходов — снимок React-компонентов" src="08.png">
+        </a>
+      </div>
+    </section>
+  </main>
+  <nav aria-label="Экраны">
+    <a href="#m01"><img src="../mockups/01.png" alt=""><span><b>01</b>Обзор</span></a>
+    <a href="#m02"><img src="../mockups/02.png" alt=""><span><b>02</b>Прибыль товара А</span></a>
+    <a href="#m03"><img src="../mockups/03.png" alt=""><span><b>03</b>Продажи</span></a>
+    <a href="#m04"><img src="../mockups/04.png" alt=""><span><b>04</b>Поступления</span></a>
+    <a href="#m05"><img src="../mockups/05.png" alt=""><span><b>05</b>Остатки</span></a>
+    <a href="#m06"><img src="../mockups/06.png" alt=""><span><b>06</b>Дефицит товара</span></a>
+    <a href="#m07"><img src="../mockups/07.png" alt=""><span><b>07</b>Новое поступление</span></a>
+    <a href="#m08"><img src="../mockups/08.png" alt=""><span><b>08</b>Ожидание расходов</span></a>
+  </nav>
+</body>
+</html>

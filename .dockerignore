@@ -1,0 +1,8 @@
+**
+!apps/*/package.json
+!apps/*/package-lock.json
+!apps/*/tsconfig.json
+!apps/*/src/**
+!apps/frontend/next.config.ts
+!apps/frontend/postcss.config.mjs
+**/.env*
